@@ -1,20 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { io, Socket } from 'socket.io-client';
-
-const SOCKET_URL = import.meta.env.VITE_API_URL || '';
+import type { Socket } from 'socket.io-client';
 
 export function useSocket() {
   const socketRef = useRef<Socket | null>(null);
 
   useEffect(() => {
-    const socket = io(SOCKET_URL, {
-      transports: ['websocket', 'polling'],
-    });
-    socketRef.current = socket;
-
-    return () => {
-      socket.disconnect();
-    };
+    socketRef.current = (window as any).__socket;
   }, []);
 
   const emit = useCallback((event: string, data: any) => {

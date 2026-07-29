@@ -27,7 +27,7 @@ app.get('/api/room/:roomId', (req, res) => {
   res.json(state);
 });
 
-const clientDistPath = path.resolve(process.cwd(), 'client', 'dist');
+const clientDistPath = path.resolve(process.cwd(), '..', 'client', 'dist');
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(clientDistPath));
   app.get('*', (_req, res) => {
